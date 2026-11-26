@@ -1,0 +1,24 @@
+/* Módulo: zona central (main) y vitrina de productos */
+main {
+    background-color: var(--color-main-bg);
+    padding: var(--espaciado-medio);
+}
+
+.content {
+    grid-area: contenido;            /* vincula el main con el área "contenido" */
+    min-width: 0;                    /* permite que la columna 1fr se encoja sin desbordar la página */
+}
+
+.content h2 {
+    margin-bottom: var(--espaciado-pequeno);
+}
+
+/* Vitrina: cuadrícula líquida, sin Media Queries.
+   Mínimo de 450px por tarjeta y ancho máximo de 1300px: caben 2 columnas, así que 4 productos = 2 arriba y 2 abajo. */
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: var(--espaciado-grande);
+    padding: var(--espaciado-pequeno);
+    max-width: 1300px;
+}

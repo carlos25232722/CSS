@@ -46,11 +46,16 @@ aside ul li a:focus {
     outline-offset: 2px;
 }
 
-.aside 
-{
+aside {
+    background-color: var(--color-aside-bg);
+    /* sin padding derecho: con la columna fija de 250px el título "Filtrar Categorías" no se parte en dos líneas */
+    padding: var(--espaciado-medio) 0 var(--espaciado-medio) var(--espaciado-medio);
+}
+
+.aside {
+    grid-area: sidebar;              /* vincula el aside con el área "sidebar" */
     display: flex;
     flex-direction: column;
-    gap: var(--espaciado-grande); /* o el espaciado que prefieras */
 }
 
 footer ul li a {
