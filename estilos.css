@@ -22,14 +22,14 @@
     --color-borde: #e2e8f0;
     --fuente-principal: 'Inter', sans-serif;
     --espaciado-pequeno: 10px;
-    --espaciado-medio: 40px;
-    --espaciado-grande: 25px;
+    --espaciado-medio: 25px;
+    --espaciado-grande: 30px;
 }
 
 *, *::before, *::after {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    margin: 0;      /* Elimina márgenes por defecto */
+    padding: 0;     /* Elimina paddings por defecto */
 }
 
 body {
@@ -37,18 +37,36 @@ body {
     color: var(--color-texto);
     line-height: 1.6;
     margin: 0;
+    padding: 0;     
     background-color: var(--color-fondo);
+    overflow-x: hidden; /* Evita scroll horizontal */
 }
 
 /* Macro-arquitectura global: Grid con áreas nombradas */
 .app-layout {
     display: grid;
     grid-template-areas:
-        "header header"
-        "sidebar contenido"
-        "footer footer";
-    grid-template-rows: auto 1fr auto;   /* el contenido central empuja al footer */
-    grid-template-columns: 250px 1fr;    /* menú lateral fijo, el resto para el catálogo */
-    gap: 0 var(--espaciado-grande);      /* canal solo entre columnas: header, aside y footer quedan pegados */
+        "header"
+        "sidebar"
+        "contenido"
+        "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0;         /* CERO espacio entre header, sidebar, main y footer */
     min-height: 100vh;
+    padding: 0;     /* CERO margen con los bordes de la pantalla */
+    width: 100%;
+}
+
+/* En escritorio también se mantienen pegados */
+@media (min-width: 768px) {
+    .app-layout {
+        grid-template-areas:
+            "header header"
+            "sidebar contenido"
+            "footer footer";
+        grid-template-columns: 250px 1fr;
+        gap: 0;     /* Cero espacio entre columnas */
+        padding: 0;
+    }
 }

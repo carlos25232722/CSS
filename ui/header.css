@@ -1,20 +1,43 @@
 /* Módulo: encabezado y navegación principal */
 header {
     background-color: var(--color-header-bg);
-    padding: var(--espaciado-medio);
+    padding: var(--espaciado-medio) 15px; /* Padding interno para que el texto no toque el borde */
     background-image: url('../imagenes/Sofa.jpg');
     background-size: cover;
     background-position: center;
+    width: 100%;
 }
 
 .header {
-    grid-area: header;               /* vincula el header con el área "header" */
-    display: flex;                   /* Flexbox solo para el contenido interno */
-    justify-content: space-between;
-    align-items: center;
+    grid-area: header;               
+    display: flex;                   
+    flex-direction: column;          /* En celular: apila el menú */
+    align-items: flex-start;         
+    width: 100%;
 }
 
+/* Base móvil: Los enlaces se apilan verticalmente */
 .nav__list {
     display: flex;
-    gap: var(--espaciado-medio);
+    flex-direction: column;          
+    gap: var(--espaciado-pequeno);   
+    width: 100%;
+    padding-left: 0;                 
+    margin: 0;
+    list-style: none;
+}
+
+/* Media Query: A partir de tablets/PC vuelve a tu diseño original en fila */
+@media (min-width: 768px) {
+    .header {
+        flex-direction: row;         
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav__list {
+        flex-direction: row;         
+        gap: var(--espaciado-medio); 
+        width: auto;                 
+    }
 }

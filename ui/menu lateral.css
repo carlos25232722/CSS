@@ -1,3 +1,5 @@
+/* Módulo: menú lateral y navegación */
+
 header nav ul,
 aside ul,
 footer ul {
@@ -6,9 +8,19 @@ footer ul {
     margin: 0;
 }
 
+/* En celular se apilan */
 header nav ul {
     display: flex;
-    gap: 20px;
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+/* En PC vuelven a estar en fila */
+@media (min-width: 768px) {
+    header nav ul {
+        flex-direction: row; 
+        gap: 20px; 
+    }
 }
 
 header nav ul li a {
@@ -16,6 +28,8 @@ header nav ul li a {
     text-decoration: none;
     font-weight: bold;
     transition: color 0.3s ease;
+    display: inline-block; 
+    padding: 5px 0; 
 }
 
 header nav ul li a:hover {
@@ -48,12 +62,12 @@ aside ul li a:focus {
 
 aside {
     background-color: var(--color-aside-bg);
-    /* sin padding derecho: con la columna fija de 250px el título "Filtrar Categorías" no se parte en dos líneas */
-    padding: var(--espaciado-medio) 0 var(--espaciado-medio) var(--espaciado-medio);
+    padding: var(--espaciado-medio) 15px; /* Mantiene el color pegado al borde */
+    width: 100%; 
 }
 
 .aside {
-    grid-area: sidebar;              /* vincula el aside con el área "sidebar" */
+    grid-area: sidebar;
     display: flex;
     flex-direction: column;
 }

@@ -1,17 +1,28 @@
 /* Módulo: pie de página */
 footer {
     background-color: var(--color-footer-bg);
-    padding: var(--espaciado-medio);
+    padding: var(--espaciado-medio) 15px;
+    width: 100%;
 }
 
 .footer {
-    grid-area: footer;               /* vincula el footer con el área "footer" */
+    grid-area: footer;               
     display: flex;
-    justify-content: space-around;
+    flex-direction: column; /* En móvil, el texto y redes se apilan */
+    justify-content: center;
     align-items: center;
+    gap: var(--espaciado-pequeno);
 }
 
-.footer__social {
-    display: flex;
-    gap: var(--espaciado-medio);
+@media (min-width: 768px) {
+    .footer {
+        flex-direction: row; /* En PC vuelven a estar uno al lado del otro */
+        justify-content: space-around;
+    }
+}
+
+footer ul {
+    list-style-type: disc; /* Activa los puntos */
+    padding-left: 20px; 
+   /* Da espacio para que el punto no quede pegado al borde */
 }

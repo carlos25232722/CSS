@@ -1,24 +1,37 @@
 /* Módulo: zona central (main) y vitrina de productos */
 main {
     background-color: var(--color-main-bg);
-    padding: var(--espaciado-medio);
+    padding: var(--espaciado-medio) 15px;
+    width: 100%;
 }
 
 .content {
-    grid-area: contenido;            /* vincula el main con el área "contenido" */
-    min-width: 0;                    /* permite que la columna 1fr se encoja sin desbordar la página */
+    grid-area: contenido;            
+    min-width: 0;                    
+    width: 100%;
 }
 
 .content h2 {
     margin-bottom: var(--espaciado-pequeno);
 }
 
-/* Vitrina: cuadrícula líquida, sin Media Queries.
-   Mínimo de 450px por tarjeta y ancho máximo de 1300px: caben 2 columnas, así que 4 productos = 2 arriba y 2 abajo. */
+/* Vitrina: cuadrícula responsiva */
 .catalog {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    grid-template-columns: 1fr; /* 1 columna en móvil */
     gap: var(--espaciado-grande);
-    padding: var(--espaciado-pequeno);
-    max-width: 1300px;
+    padding: 0;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .catalog {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablet */
+    }
+}
+
+@media (min-width: 1024px) {
+    .catalog {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas en PC */
+    }
 }

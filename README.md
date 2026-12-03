@@ -90,3 +90,17 @@ El proyecto se estructuró y respaldó local y remotamente siguiendo buenas prá
 
 3. **Resistencia de la tarjeta de producto:** 
    La combinación de Flexbox (`flex-direction: column` y `flex-grow: 1` en la descripción) permitió que las tarjetas mantengan una altura simétrica y que el botón de compra siempre quede alineado de manera uniforme en la parte inferior, sin importar la longitud del texto.
+
+   ## Hallazgos: Mobile First y Media Queries
+
+Al hacer esta actividad me di cuenta de varias cosas que no tenía tan claras:
+
+* **El meta viewport es obligatorio:** Si no lo pongo, el celular cree que es una pantalla de computador y encoge todo. Es lo primero que hay que asegurar para que el diseño funcione en teléfonos.
+
+* **La magia de las Media Queries:** Aprendí que con un solo `@media (min-width: 768px)` puedo cambiar todo. En celular dejo el menú apilado, y cuando la pantalla crece a tablet o PC, el mismo código lo pone en fila y mueve el menú lateral a la izquierda. Es como tener dos diseños en un solo archivo, pero sin duplicar el HTML.
+
+* **Rendimiento con min-width:** Es mejor programar pensando primero en el celular. Si uso `max-width` (Desktop First), el celular se ve obligado a cargar las reglas de escritorio y luego sobrescribirlas, lo que gasta más batería y CPU. Con `min-width` el celular solo carga lo básico, es más rápido y eficiente.
+
+* **Grid Areas sin mover el HTML:** Me sorprendió que puedo cambiar de posición el header, el aside y el footer solo cambiando nombres en el CSS, sin tener que mover ni una etiqueta en el HTML. Solo reescribo el `grid-template-areas` y listo.
+
+* **El truco del `min-width: 0`:** Tuve problemas con las tarjetas que se salían de la pantalla. Descubrí que ponerle `min-width: 0` a las tarjetas y `1fr` al grid las obliga a encogerse y adaptarse, quitando el scroll horizontal en celular.
